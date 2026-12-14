@@ -1,0 +1,7 @@
+/examples/
+server
+*.o
+*.out
+
+*.swp
+*~
