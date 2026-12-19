@@ -74,6 +74,7 @@ int start_server(const char* port) {
     exit(1);
   }
 
+  printf("SERVER STARTED! Waiting for connections");
   return sockfd;
 }
 
