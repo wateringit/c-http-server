@@ -46,6 +46,7 @@ int start_server(const char* port) {
     }
 
     if (bind(sockfd, p->ai_addr, p->ai_addrlen) == -1) {
+      close(sockfd);
       perror("server: bind");
       continue;
     }
@@ -74,7 +75,7 @@ int start_server(const char* port) {
     exit(1);
   }
 
-  printf("\033[38;2;0;255;0mSERVER STARTED! Waiting for connections\n");
+  printf("\033[38;2;0;255;0mSERVER STARTED! Waiting for connections\033[0m\n");
   return sockfd;
 }
 
