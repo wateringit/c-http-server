@@ -9,6 +9,7 @@ int main(void) {
   struct sockaddr_storage other_addr;
   socklen_t sin_size;
   char s[INET6_ADDRSTRLEN];
+  printf("SERVER STARTED! Waiting for connections");
   // the accept() loop
   for (;;) {
     sin_size = sizeof(other_addr);
