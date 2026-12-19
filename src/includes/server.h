@@ -21,5 +21,4 @@
 void sigchld_handler(int s);
 void *get_in_addr(struct sockaddr *sa);
 int start_server(const char* port);
-void handle_client(int fd);
 #endif 
