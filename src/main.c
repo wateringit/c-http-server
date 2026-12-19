@@ -6,10 +6,10 @@ int main(void) {
     fprintf(stderr, "failed to start server\n");
     return 1;
   }
+  printf("SERVER STARTED! Waiting for connections");
   struct sockaddr_storage other_addr;
   socklen_t sin_size;
   char s[INET6_ADDRSTRLEN];
-  printf("SERVER STARTED! Waiting for connections");
   // the accept() loop
   for (;;) {
     sin_size = sizeof(other_addr);
