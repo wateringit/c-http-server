@@ -28,6 +28,6 @@ int main(void) {
     }
     close(newfd);
   }
-
+  printf("\033[?25h");
   return 0;
 }
