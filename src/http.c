@@ -54,5 +54,5 @@ void handle_client(int fd) {
       break;
     }
   }
-
+  fclose(file);
 }
