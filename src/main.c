@@ -1,4 +1,5 @@
 #include "includes/server.h"
+#include "includes/http.h"
 
 int main(void) {
   int sockfd = start_server(PORT);
@@ -22,8 +23,7 @@ int main(void) {
     // Child process
     if (!fork()) {
       close(sockfd);
-      if (send(newfd, "hello world", 13, 0) == -1) perror("send");
-      close(newfd);
+      handle_client(newfd);
       exit(0);
     }
     close(newfd);
