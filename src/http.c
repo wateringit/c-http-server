@@ -11,9 +11,11 @@ void handle_client(int fd) {
     close(fd);
     return;
   }
+  // Add nul term
   buf[bytes] = '\0';
   char *method = strtok(buf, " ");
-  char* path = strtok(NULL, " ");
+  // Remember that passing NULL to strtok uses the static ptr from *method yes yes
+  char *path = strtok(NULL, " ");
   if (method == NULL || path == NULL) {
     close(fd);
     return;
